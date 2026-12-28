@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>x5y4</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vFKkdyO/4AQmtTpn/RHeAz1locFnvMObTSpLwL1GiSI=' 'sha256-HE0aJiv9IeAPJm6XZdr0OXrU68FClUar5X/v2iPK8vU='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2PJS6pCYlE0bjqCTjIBI3FXNn9E8z3zF9jFxA9lWSI0=' 'sha256-HE0aJiv9IeAPJm6XZdr0OXrU68FClUar5X/v2iPK8vU='; worker-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0a0b0d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="x5y4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-180.png"><link rel="apple-touch-icon" href="icone-180.png">
 <style>
@@ -271,7 +271,7 @@ var TYPES = {
   recu: "de l'argent reçu (client, cadeau, vente)",
   deplacement: "argent déplacé entre deux de SES comptes (retrait, dépôt, transfert à soi-même)",
   pour_moi: "il se verse de l'argent du travail pour lui-même (« je me paie », « je prends pour moi »)",
-  charge_payee: "il a payé, en entier OU EN PARTIE, une facture qui revient chaque mois : loyer (« le propriétaire »), courant, électricité, eau courante, internet, salle de sport, servante, assurance, abonnement",
+  charge_payee: "il a payé, en entier OU EN PARTIE, une facture qui revient chaque mois : loyer (« le propriétaire »), électricité (« courant », Sonabel, CIE), eau courante (Onea, Sodeci), internet, salle de sport, servante, assurance, abonnement",
   charge_nouvelle: "il annonce une NOUVELLE dépense de chaque mois, sans dire qu'il vient de la payer",
   je_rembourse: "il rend de l'argent qu'il devait à quelqu'un",
   on_me_rembourse: "quelqu'un lui rend de l'argent",
@@ -306,7 +306,7 @@ function demandeIA(phrase, d, jour) {
   return {
     max_tokens: 2000,
     messages: [{
-      role: 'system', content: "Tu ranges ce que l'utilisateur, qui vit en Côte d'Ivoire, dit de son argent. Sa phrase est souvent dictée : corrige les mots mal entendus. Rends une ligne par mouvement d'argent, et une liste vide si la phrase n'en contient aucun.\n" +
+      role: 'system', content: "Tu ranges ce que l'utilisateur, qui vit en Afrique de l'Ouest francophone, dit de son argent. Sa phrase est souvent dictée : corrige les mots mal entendus. Rends une ligne par mouvement d'argent, et une liste vide si la phrase n'en contient aucun.\n" +
         "Types :\n" + Object.keys(TYPES).map(function (k) { return '- ' + k + ' : ' + TYPES[k]; }).join('\n') +
         "\nRègles :\n- Montants en FCFA, multiples de 5. « 5k » et « 5 mille » = 5000. « deux mille cinq » = 2500, « mille deux » = 1200. « 3 pains à 200 » = 600.\n" +
         "- N'invente jamais : montant non dit = 0, compte non dit = inconnu, date non dite = vide. Si un compte est dit une fois pour plusieurs achats, il vaut pour tous.\n" +
